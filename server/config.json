@@ -1,0 +1,17 @@
+{
+  "businessName": "Fine Line Barber Co.",
+
+  "schedule": {
+    "0": null,
+    "1": null,
+    "2": { "open": "10:00", "close": "19:00" },
+    "3": { "open": "10:00", "close": "19:00" },
+    "4": { "open": "10:00", "close": "19:00" },
+    "5": { "open": "10:00", "close": "19:00" },
+    "6": { "open": "09:00", "close": "17:00" }
+  },
+
+  "slotIntervalMinutes": 45,
+  "daysAhead": 21,
+  "ticketNumberStart": 104
+}

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ======================================================================
+   CUSTOMIZE ME — this file is one template for hair, nail or barber
+   studios. Almost everything you need to change lives in two places:
+
+   1. The CONFIG object near the bottom of this file (business name,
+      service type, service list, prices, gallery captions, phone,
+      WhatsApp number, address, hours, Instagram). Edit CONFIG and the
+      whole page updates itself.
+
+   2. The :root color variables just below. Swap five hex values and
+      the whole site re-themes.
+
+   To use your own photos: replace the URLs inside CONFIG.gallery and
+   CONFIG.heroImage with links to your own images (same width/height
+   works best).
+   ====================================================================== */
+
+:root{
+  --ink:#221E18;
+  --ink-2:#2B2620;
+  --ink-3:#332D25;
+  --paper:#F3EEDF;
+  --paper-2:#E7DEC4;
+  --gold:#B98A4E;
+  --gold-soft:#8A6E48;
+  --lacquer:#9C2E23;
+  --lacquer-light:#C0483A;
+  --cream-text:#F3EEDF;
+  --cream-dim:#C9C2AE;
+  --line:rgba(243,238,223,0.14);
+  --line-strong:rgba(243,238,223,0.24);
+  --shadow:0 18px 40px rgba(0,0,0,0.35);
+  --radius-s:3px;
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--cream-text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:500;
+  margin:0;
+  color:var(--cream-text);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+.eyebrow-note{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:500;
+  color:var(--gold);
+  font-size:15px;
+  letter-spacing:.01em;
+}
+section{padding:96px 0;}
+@media(max-width:640px){section{padding:64px 0;} .wrap{padding:0 20px;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 26px;
+  border-radius:2px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15px;
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn-lacquer{background:var(--lacquer);color:var(--paper);}
+.btn-lacquer:hover{background:var(--lacquer-light);}
+.btn-outline{background:transparent;border-color:var(--line-strong);color:var(--cream-text);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-ink{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn-ink:hover{background:var(--ink-3);}
+.btn svg{width:18px;height:18px;flex-shrink:0;}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(34,30,24,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 0;
+}
+.brand{
+  display:flex;align-items:baseline;gap:10px;
+  text-decoration:none;
+}
+.brand-mark{
+  font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--cream-text);
+}
+.brand-type{
+  font-size:12px;color:var(--gold);font-style:italic;font-family:var(--font-display);
+}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{
+  text-decoration:none;color:var(--cream-dim);font-size:14px;font-weight:500;
+  transition:color .15s ease;
+}
+.nav-links a:hover{color:var(--cream-text);}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-toggle{display:none;background:none;border:none;color:var(--cream-text);cursor:pointer;padding:6px;}
+@media(max-width:860px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--ink);
+    flex-direction:column;align-items:flex-start;gap:0;
+    border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+  }
+  .nav-links.open{max-height:320px;}
+  .nav-links a{width:100%;padding:16px 20px;border-top:1px solid var(--line);}
+  .nav-toggle{display:block;}
+  .nav-cta .btn-outline{display:none;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding:64px 0 100px;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;}}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line-strong);
+  padding:6px 14px;border-radius:20px;
+  font-size:13px;color:var(--gold);margin-bottom:26px;
+}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--lacquer-light);}
+.hero h1{
+  font-size:clamp(38px,5.4vw,64px);
+  line-height:1.04;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+.hero p.lede{
+  margin-top:22px;max-width:46ch;
+  color:var(--cream-dim);font-size:17px;line-height:1.65;
+}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-meta{
+  display:flex;gap:32px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
+}
+.hero-meta div p:first-child{font-family:var(--font-display);font-size:24px;color:var(--gold);}
+.hero-meta div p:last-child{font-size:13px;color:var(--cream-dim);margin-top:2px;}
+.hero-meta p{margin:0;}
+
+.hero-photo{position:relative;}
+.hero-photo-frame{
+  position:relative;border-radius:4px;overflow:hidden;
+  box-shadow:var(--shadow);
+  aspect-ratio:4/5;
+}
+.hero-photo-frame img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(35%) sepia(12%) saturate(120%);
+}
+.hero-photo-frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(34,30,24,0) 55%, rgba(34,30,24,.55) 100%);
+}
+.hero-stub{
+  position:absolute;bottom:-22px;left:-22px;
+  background:var(--paper);color:var(--ink);
+  padding:16px 20px;border-radius:2px;
+  box-shadow:var(--shadow);
+  transform:rotate(-3deg);
+  width:200px;
+}
+@media(max-width:900px){.hero-stub{left:14px;}}
+.hero-stub p{margin:0;}
+.hero-stub .stub-label{font-size:11px;color:var(--gold-soft);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.hero-stub .stub-name{font-family:var(--font-display);font-size:17px;margin-top:4px;}
+.hero-stub .stub-line{border-top:1px dashed var(--paper-2);margin:10px 0;}
+.hero-stub .stub-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);}
+
+/* ---------- section headers ---------- */
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  margin-bottom:48px;flex-wrap:wrap;
+}
+.sec-head h2{font-size:clamp(28px,3.4vw,40px);max-width:16ch;}
+.sec-head p{color:var(--cream-dim);max-width:36ch;margin:12px 0 0;font-size:15px;}
+
+/* ---------- services (ledger) ---------- */
+.services{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.service-row{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:20px;align-items:baseline;
+  padding:20px 0;border-top:1px solid var(--line);
+}
+.service-row:last-child{border-bottom:1px solid var(--line);}
+.service-icon{color:var(--gold);width:20px;height:20px;}
+.service-name{font-family:var(--font-display);font-size:19px;}
+.service-duration{color:var(--cream-dim);font-size:13px;white-space:nowrap;}
+.service-price{font-family:var(--font-display);color:var(--gold);font-size:19px;white-space:nowrap;}
+@media(max-width:600px){
+  .service-row{grid-template-columns:auto 1fr auto;row-gap:6px;}
+  .service-duration{grid-column:2/4;order:3;}
+}
+.services-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:28px;flex-wrap:wrap;gap:16px;
+}
+.services-foot p{color:var(--cream-dim);font-size:14px;margin:0;}
+
+/* ---------- gallery ---------- */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:14px;
+}
+.g-item{position:relative;border-radius:3px;overflow:hidden;cursor:default;}
+.g-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%) sepia(10%) saturate(115%);transition:transform .5s ease;}
+.g-item:hover img{transform:scale(1.05);}
+.g-item::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(34,30,24,0) 45%, rgba(34,30,24,.82) 100%);
+  z-index:1;
+}
+.g-cap{
+  position:absolute;left:14px;right:14px;bottom:12px;z-index:2;
+  font-size:13px;color:var(--cream-text);
+}
+.g-cap span{display:block;color:var(--gold);font-size:11px;margin-top:2px;}
+.g-item:nth-child(1){grid-column:span 3;grid-row:span 3;}
+.g-item:nth-child(2){grid-column:span 3;grid-row:span 2;}
+.g-item:nth-child(3){grid-column:span 3;grid-row:span 2;}
+.g-item:nth-child(4){grid-column:span 2;grid-row:span 2;}
+.g-item:nth-child(5){grid-column:span 2;grid-row:span 2;}
+.g-item:nth-child(6){grid-column:span 2;grid-row:span 2;}
+@media(max-width:760px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+  .g-item:nth-child(n){grid-column:span 1;grid-row:span 2;}
+  .g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+}
+
+/* ---------- booking ---------- */
+.booking{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.booking-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:flex-start;}
+@media(max-width:900px){.booking-grid{grid-template-columns:1fr;gap:48px;}}
+.steps{list-style:none;margin:0;padding:0;}
+.steps li{
+  display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line);
+}
+.steps li:last-child{padding-bottom:0;}
+.step-num{
+  font-family:var(--font-display);color:var(--gold);font-size:22px;flex-shrink:0;width:32px;
+}
+.step-body h3{font-size:17px;margin-bottom:6px;}
+.step-body p{margin:0;color:var(--cream-dim);font-size:14px;}
+
+.ticket{
+  background:var(--paper);color:var(--ink);
+  border-radius:4px;padding:40px 36px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.ticket::before,.ticket::after{
+  content:'';position:absolute;width:28px;height:28px;border-radius:50%;
+  background:var(--ink-2);top:50%;transform:translateY(-50%);
+}
+.ticket::before{left:-14px;}
+.ticket::after{right:-14px;}
+@media(max-width:900px){.ticket::before,.ticket::after{display:none;}}
+.ticket-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.ticket-head h3{font-family:var(--font-display);font-size:22px;}
+.ticket-head span{font-size:12px;color:var(--gold-soft);font-weight:600;}
+.ticket-sub{font-size:13px;color:var(--ink-3);margin:0 0 24px;}
+.ticket-dashed{border-top:1px dashed var(--paper-2);margin:24px 0;}
+
+.field{margin-bottom:18px;}
+.field label{
+  display:block;font-size:12px;font-weight:600;color:var(--gold-soft);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;
+}
+.field input,.field select,.field textarea{
+  width:100%;border:none;border-bottom:1.5px solid var(--paper-2);
+  background:transparent;padding:9px 2px;font-family:var(--font-body);
+  font-size:15px;color:var(--ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--lacquer);
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:480px){.field-row{grid-template-columns:1fr;}}
+.ticket .btn{width:100%;justify-content:center;margin-top:8px;}
+.ticket-note{font-size:12px;color:var(--ink-3);margin-top:14px;text-align:center;}
+.ticket-note a{color:var(--lacquer);font-weight:600;text-decoration:none;}
+
+/* ---- calendar / slot picker ---- */
+.day-strip{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:thin;
+}
+.day-btn{
+  flex:0 0 auto;min-width:56px;
+  border:1.5px solid var(--paper-2);background:transparent;
+  border-radius:3px;padding:10px 6px;text-align:center;cursor:pointer;
+  font-family:var(--font-body);color:var(--ink);
+}
+.day-btn .dow{display:block;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;}
+.day-btn .dom{display:block;font-family:var(--font-display);font-size:18px;margin-top:2px;}
+.day-btn.selected{border-color:var(--lacquer);background:var(--lacquer);color:var(--paper);}
+.day-btn.selected .dow{color:var(--paper);opacity:.8;}
+.day-btn.closed{opacity:.35;cursor:not-allowed;border-style:dashed;}
+.day-btn:disabled{cursor:not-allowed;}
+
+.slot-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;
+}
+@media(max-width:420px){.slot-grid{grid-template-columns:repeat(2,1fr);}}
+.slot-hint{grid-column:1/-1;font-size:13px;color:var(--ink-3);margin:6px 0;}
+.slot-btn{
+  border:1.5px solid var(--paper-2);background:transparent;border-radius:3px;
+  padding:9px 4px;font-size:13px;font-family:var(--font-body);color:var(--ink);cursor:pointer;
+}
+.slot-btn:hover{border-color:var(--gold-soft);}
+.slot-btn.selected{background:var(--lacquer);border-color:var(--lacquer);color:var(--paper);font-weight:600;}
+.slot-btn.taken{
+  background:var(--paper-2);color:var(--ink-3);border-color:var(--paper-2);
+  cursor:not-allowed;text-decoration:line-through;opacity:.7;
+}
+
+.confirm-summary{
+  background:rgba(34,30,24,0.04);border:1px dashed var(--paper-2);border-radius:3px;
+  padding:16px 18px;font-size:14px;line-height:1.8;
+}
+.confirm-summary strong{font-family:var(--font-display);font-weight:600;}
+.confirm-status{font-size:13px;margin:14px 0 0;color:var(--ink-3);}
+.confirm-status.ok{color:#3f6b3f;}
+.confirm-status.fail{color:var(--lacquer);}
+.confirm-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.confirm-actions .btn{flex:1;min-width:150px;}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+.contact-card{
+  display:flex;flex-direction:column;gap:26px;
+}
+.contact-row{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line);padding-top:20px;}
+.contact-row:first-child{border-top:none;padding-top:0;}
+.contact-row svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;margin-top:3px;}
+.contact-row h3{font-size:15px;margin-bottom:4px;}
+.contact-row p{margin:0;color:var(--cream-dim);font-size:14px;line-height:1.6;}
+.contact-row a{color:var(--cream-text);text-decoration:none;border-bottom:1px solid var(--line-strong);}
+.contact-row a:hover{border-color:var(--gold);color:var(--gold);}
+.contact-actions{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+.map-wrap{border-radius:4px;overflow:hidden;border:1px solid var(--line);min-height:320px;box-shadow:var(--shadow);}
+.map-wrap iframe{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(0.4) contrast(1.05);}
+
+/* ---------- footer ---------- */
+footer{padding:40px 0;border-top:1px solid var(--line);}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-row p{margin:0;font-size:13px;color:var(--cream-dim);}
+.foot-links{display:flex;gap:22px;}
+.foot-links a{font-size:13px;color:var(--cream-dim);text-decoration:none;}
+.foot-links a:hover{color:var(--gold);}
+
+/* ---------- floating whatsapp ---------- */
+.wa-float{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  display:flex;align-items:center;gap:10px;
+  background:#25D366;color:#0b2c17;
+  padding:14px 18px;border-radius:30px;
+  text-decoration:none;font-weight:600;font-size:14px;
+  box-shadow:0 10px 26px rgba(0,0,0,0.4);
+}
+.wa-float svg{width:20px;height:20px;flex-shrink:0;}
+.wa-float span{display:none;}
+@media(min-width:640px){.wa-float span{display:inline;}}
+
+.error-text{color:var(--lacquer);font-size:12px;margin-top:6px;display:none;}
+.field.has-error input,.field.has-error select{border-color:var(--lacquer);}
+.field.has-error .error-text{display:block;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark" data-bind="businessName">Fine Line Barber Co.</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#booking" class="btn btn-outline">Book now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-tag"><span class="dot"></span> <span data-bind="heroTag">Now booking for this week</span></div>
+        <h1 data-bind-html="heroHeadline">Sharp <em>cuts</em>, no rush, no small talk you didn't ask for.</h1>
+        <p class="lede" data-bind="heroSub">A neighborhood chair for people who want to look sorted without losing an afternoon to it. Walk in with a mess, walk out on time.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-lacquer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.19 8.19 0 0 1 2.4 5.81c0 4.53-3.68 8.21-8.21 8.21a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.2 8.24-8.2z"/></svg>
+            Book on WhatsApp
+          </a>
+          <a href="#services" class="btn btn-outline">See services &amp; prices</a>
+        </div>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-photo-frame">
+          <img id="heroImage" src="" alt="Inside the studio">
+        </div>
+        <div class="hero-stub">
+          <p class="stub-label">Appointment</p>
+          <p class="stub-name" data-bind="stubService">Skin Fade</p>
+          <div class="stub-line"></div>
+          <div class="stub-row"><span data-bind="stubDay">Thu</span><span data-bind="stubTime">2:30 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What's on the chair menu</h2>
+        <p data-bind="servicesIntro">Every price includes a consult, so if something's not on the list, ask &mdash; chances are we still do it.</p>
+      </div>
+      <div id="serviceList"></div>
+      <div class="services-foot">
+        <p data-bind="servicesFoot">Prices shown are starting rates and may vary with hair length or condition.</p>
+        <a href="#booking" class="btn btn-ink">Reserve a chair</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Recent work</h2>
+        <p data-bind="galleryIntro">A few from the past few weeks. Bring a photo of your own, or trust us to call it.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="wrap booking-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:32px;">
+          <h2>How booking works</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div class="step-body"><h3>Pick a service and slot</h3><p>The calendar only shows times that are actually free &mdash; booked slots are greyed out.</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div class="step-body"><h3>Add your details</h3><p>Your name and WhatsApp number, so both sides can confirm.</p></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div class="step-body"><h3>Two confirmations go out</h3><p>The studio gets notified on WhatsApp, and you get a copy for your own chat &mdash; the slot locks immediately.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="ticket">
+        <div id="ticketBookingView">
+          <div class="ticket-head">
+            <h3>Appointment ticket</h3>
+            <span>No. <span id="ticketNo">104</span></span>
+          </div>
+          <p class="ticket-sub" data-bind="bookingSub">Pick an open slot &mdash; booked times are greyed out and can't be double-booked.</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="field">
+              <label for="bf-service">Service</label>
+              <select id="bf-service"></select>
+            </div>
+
+            <div class="field">
+              <label>Date</label>
+              <div class="day-strip" id="dayStrip"></div>
+            </div>
+
+            <div class="field" id="slotFieldWrap">
+              <label>Available times</label>
+              <div class="slot-grid" id="slotGrid">
+                <p class="slot-hint" id="slotHint">Choose a date above to see open times.</p>
+              </div>
+              <p class="error-text" id="slotError">Pick a date and an available time</p>
+            </div>
+
+            <div class="ticket-dashed"></div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bf-name">Your name</label>
+                <input type="text" id="bf-name" placeholder="Full name">
+                <p class="error-text">Enter your name</p>
+              </div>
+              <div class="field">
+                <label for="bf-phone">Your WhatsApp number</label>
+                <input type="tel" id="bf-phone" placeholder="e.g. 15550123456">
+                <p class="error-text">Add a number so we can confirm on WhatsApp</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bf-notes">Notes</label>
+              <textarea id="bf-notes" rows="2" placeholder="Anything we should know"></textarea>
+            </div>
+            <button type="submit" class="btn btn-lacquer" id="bookingSubmitBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.19 8.19 0 0 1 2.4 5.81c0 4.53-3.68 8.21-8.21 8.21a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.2 8.24-8.2z"/></svg>
+              <span id="bookingSubmitLabel">Confirm booking</span>
+            </button>
+            <p class="error-text" id="formError" style="text-align:center;"></p>
+          </form>
+          <p class="ticket-note">Prefer to talk first? <a id="ticketCallLink" href="tel:">Call the studio</a></p>
+        </div>
+
+        <div id="ticketConfirmedView" style="display:none;">
+          <div class="ticket-head">
+            <h3>Booking confirmed</h3>
+            <span id="confirmedStamp">Ticket #104</span>
+          </div>
+          <p class="ticket-sub">This slot is now held for you and marked unavailable to everyone else.</p>
+          <div class="confirm-summary" id="confirmSummary"></div>
+          <p class="confirm-status" id="confirmStatus"></p>
+          <div class="confirm-actions" id="confirmFallbackActions" style="display:none;">
+            <a id="notifyOwnerBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Message the studio</a>
+            <a id="notifySelfBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener">Send my own copy</a>
+          </div>
+          <button type="button" class="btn btn-ink" id="bookAnotherBtn" style="width:100%;margin-top:14px;">Book another slot</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-card">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <h2>Find us</h2>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+          <div><h3>Address</h3><p data-bind="address">142 Marlow Street, Unit 3, Riverside</p></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <div><h3>Hours</h3><p id="hoursList"></p></div>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          <div><h3>Reach us</h3>
+            <p><a id="emailLink" href="mailto:">hello@finelinebarber.co</a><br><a id="phoneLink" href="tel:">(555) 019-2244</a></p>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a id="waContactLink" class="btn btn-lacquer" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.19 8.19 0 0 1 2.4 5.81c0 4.53-3.68 8.21-8.21 8.21a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.2 8.24-8.2z"/></svg>
+            Message on WhatsApp
+          </a>
+          <a id="igLink" class="btn btn-outline" href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe id="mapFrame" src="" loading="lazy" title="Studio location map"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <p data-bind="footerLine">&copy; <span id="year"></span> Fine Line Barber Co. Built for hair, nails and barbering &mdash; swap the CONFIG object to make it yours.</p>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.19 8.19 0 0 1 2.4 5.81c0 4.53-3.68 8.21-8.21 8.21a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.2 8.24-8.2z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<script>
+/* ======================================================================
+   CONFIG — edit this object to turn the template into your own site.
+   "type" can be "barber", "hair" or "nails" — it swaps the default
+   service list and a couple of copy lines. You can also just replace
+   the "services" array yourself and ignore "type" entirely.
+   ====================================================================== */
+const CONFIG = {
+  businessName: "Fine Line Barber Co.",
+  type: "barber", // "barber" | "hair" | "nails"
+
+  heroTag: "Now booking for this week",
+  heroHeadlineHtml: 'Sharp <em>cuts</em>, no rush, no small talk you didn\'t ask for.',
+  heroSub: "A neighborhood chair for people who want to look sorted without losing an afternoon to it. Walk in with a mess, walk out on time.",
+  heroImage: "https://picsum.photos/seed/barberhero1/900/1125",
+  stubService: "Skin fade",
+  stubDay: "Thu",
+  stubTime: "2:30 PM",
+
+  heroStats: [
+    { value: "6 yrs", label: "in this chair" },
+    { value: "1,200+", label: "regulars" },
+    { value: "4.9", label: "average rating" }
+  ],
+
+  servicesIntro: "Every price includes a consult, so if something's not on the list, ask — chances are we still do it.",
+  servicesFoot: "Prices shown are starting rates and may vary with hair length or condition.",
+  services: [
+    { name: "Signature cut", duration: "45 min", price: "$38" },
+    { name: "Skin fade", duration: "40 min", price: "$35" },
+    { name: "Beard sculpt", duration: "25 min", price: "$22" },
+    { name: "Hot towel shave", duration: "30 min", price: "$28" },
+    { name: "Cut + beard combo", duration: "65 min", price: "$52" },
+    { name: "Kids cut (12 & under)", duration: "30 min", price: "$20" }
+  ],
+
+  galleryIntro: "A few from the past few weeks. Bring a photo of your own, or trust us to call it.",
+  gallery: [
+    { img: "https://picsum.photos/seed/barbergal1/700/700", caption: "Skin fade", meta: "Cut by Marco" },
+    { img: "https://picsum.photos/seed/barbergal2/700/900", caption: "Textured crop", meta: "Cut by Aiden" },
+    { img: "https://picsum.photos/seed/barbergal3/700/900", caption: "Beard sculpt", meta: "Cut by Marco" },
+    { img: "https://picsum.photos/seed/barbergal4/700/700", caption: "Classic taper", meta: "Cut by Dee" },
+    { img: "https://picsum.photos/seed/barbergal5/700/700", caption: "Hot towel shave", meta: "Cut by Marco" },
+    { img: "https://picsum.photos/seed/barbergal6/700/700", caption: "Studio corner", meta: "Chair 2" }
+  ],
+
+  bookingSub: "Pick an open slot — availability is shared across every visitor and updates the moment someone books.",
+  ticketNumber: 104,
+
+  // Scheduling now lives on the backend (server/config.json) so every
+  // visitor sees the same live availability. The API base defaults to
+  // same-origin ("") — set it if the frontend is hosted separately
+  // from the booking server, e.g. "https://booking.yoursalon.com".
+  apiBase: "",
+
+  address: "142 Marlow Street, Unit 3, Riverside",
+  hours: [
+    { days: "Tue – Fri", time: "10:00 AM – 7:00 PM" },
+    { days: "Saturday", time: "9:00 AM – 5:00 PM" },
+    { days: "Sun – Mon", time: "Closed" }
+  ],
+  email: "hello@finelinebarber.co",
+  phone: "+15550192244",
+  phoneDisplay: "(555) 019-2244",
+  whatsappNumber: "15550192244",
+  whatsappDefaultMessage: "Hi! I'd like to book an appointment.",
+  instagram: "https://instagram.com/finelinebarberco",
+
+  footerLine: "Built for hair, nails and barbering — swap the CONFIG object to make it yours."
+};
+
+/* ---- type-based copy tweaks (only used if you keep type set and don't
+   already override services/hero copy above) ---- */
+const TYPE_DEFAULTS = {
+  hair: {
+    heroTag: "Now booking colour & cut appointments",
+    heroHeadlineHtml: 'Cuts and colour that <em>hold their shape</em> long after you leave the chair.',
+    stubService: "Balayage",
+    services: [
+      { name: "Cut & style", duration: "60 min", price: "$65" },
+      { name: "Colour refresh", duration: "90 min", price: "$120" },
+      { name: "Balayage", duration: "150 min", price: "$220" },
+      { name: "Blowout", duration: "45 min", price: "$45" },
+      { name: "Deep conditioning treatment", duration: "30 min", price: "$35" },
+      { name: "Bridal trial", duration: "90 min", price: "$150" }
+    ]
+  },
+  nails: {
+    heroTag: "Now booking manicures & pedicures",
+    heroHeadlineHtml: 'Clean lines, honest wear time, <em>zero rush</em> at the end.',
+    stubService: "Gel manicure",
+    services: [
+      { name: "Classic manicure", duration: "40 min", price: "$30" },
+      { name: "Gel manicure", duration: "55 min", price: "$45" },
+      { name: "Classic pedicure", duration: "50 min", price: "$40" },
+      { name: "Gel pedicure", duration: "65 min", price: "$55" },
+      { name: "Nail art (per hand)", duration: "+15 min", price: "$10" },
+      { name: "Dip powder set", duration: "60 min", price: "$50" }
+    ]
+  }
+};
+// Uncomment the next block to apply a type default on top of CONFIG:
+// if (TYPE_DEFAULTS[CONFIG.type]) Object.assign(CONFIG, TYPE_DEFAULTS[CONFIG.type]);
+
+
+/* ======================================================================
+   Rendering — you shouldn't need to touch anything below this line.
+   ====================================================================== */
+function $(sel, root=document){ return root.querySelector(sel); }
+function $all(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+
+function bindText(){
+  $all('[data-bind]').forEach(el=>{
+    const key = el.getAttribute('data-bind');
+    if (CONFIG[key] !== undefined) el.textContent = CONFIG[key];
+  });
+}
+function bindHtml(){
+  $all('[data-bind-html]').forEach(el=>{
+    const key = el.getAttribute('data-bind-html');
+    const src = key === 'heroHeadline' ? CONFIG.heroHeadlineHtml : CONFIG[key];
+    if (src) el.innerHTML = src;
+  });
+}
+
+function renderHero(){
+  $('#heroImage').src = CONFIG.heroImage;
+  $('#heroImage').alt = CONFIG.businessName + ' studio';
+  const meta = $('#heroMeta');
+  meta.innerHTML = '';
+  CONFIG.heroStats.forEach(s=>{
+    const d = document.createElement('div');
+    d.innerHTML = `<p>${s.value}</p><p>${s.label}</p>`;
+    meta.appendChild(d);
+  });
+}
+
+function renderServices(){
+  const list = $('#serviceList');
+  list.innerHTML = '';
+  CONFIG.services.forEach(s=>{
+    const row = document.createElement('div');
+    row.className = 'service-row';
+    row.innerHTML = `
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="service-name">${s.name}</span>
+      <span class="service-duration">${s.duration}</span>
+      <span class="service-price">${s.price}</span>`;
+    list.appendChild(row);
+  });
+
+  const select = $('#bf-service');
+  select.innerHTML = '';
+  CONFIG.services.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = `${s.name} — ${s.price}`;
+    select.appendChild(opt);
+  });
+}
+
+function renderGallery(){
+  const grid = $('#galleryGrid');
+  grid.innerHTML = '';
+  CONFIG.gallery.slice(0,6).forEach(g=>{
+    const item = document.createElement('div');
+    item.className = 'g-item';
+    item.innerHTML = `<img src="${g.img}" alt="${g.caption}" loading="lazy">
+      <div class="g-cap">${g.caption}<span>${g.meta || ''}</span></div>`;
+    grid.appendChild(item);
+  });
+}
+
+function renderContact(){
+  const hours = $('#hoursList');
+  hours.innerHTML = CONFIG.hours.map(h=>`${h.days}: ${h.time}`).join('<br>');
+
+  $('#emailLink').href = 'mailto:' + CONFIG.email;
+  $('#emailLink').textContent = CONFIG.email;
+  $('#phoneLink').href = 'tel:' + CONFIG.phone;
+  $('#phoneLink').textContent = CONFIG.phoneDisplay;
+  $('#ticketCallLink').href = 'tel:' + CONFIG.phone;
+  $('#igLink').href = CONFIG.instagram;
+
+  const waMsg = encodeURIComponent(CONFIG.whatsappDefaultMessage);
+  const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMsg}`;
+  $('#waFloat').href = waUrl;
+  $('#waContactLink').href = waUrl;
+
+  const q = encodeURIComponent(CONFIG.address);
+  $('#mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+
+  $('#ticketNo').textContent = CONFIG.ticketNumber;
+  $('#year').textContent = new Date().getFullYear();
+}
+
+function wireNav(){
+  const toggle = $('#navToggle');
+  const links = $('#navLinks');
+  toggle.addEventListener('click', ()=> links.classList.toggle('open'));
+  $all('#navLinks a').forEach(a=> a.addEventListener('click', ()=> links.classList.remove('open')));
+}
+
+/* ======================================================================
+   Booking calendar — talks to the backend in /server so availability is
+   shared across every visitor, and WhatsApp confirmations to both the
+   client and the studio are sent server-side via the WhatsApp Business
+   API. This page alone can't do that; run the server in /server (see
+   its README) or point CONFIG.apiBase at wherever it's deployed.
+   ====================================================================== */
+
+let bookingState = { date: null, time: null };
+let scheduleInfo = { schedule: {}, daysAhead: 21 };
+
+function api(pathname){
+  return (CONFIG.apiBase || '') + pathname;
+}
+
+function addDays(date, n){
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+function toDateKey(date){
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function fmtTime12(hhmm){
+  const [h, m] = hhmm.split(':').map(Number);
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+}
+
+async function loadSchedule(){
+  try{
+    const res = await fetch(api('/api/schedule'));
+    if (!res.ok) throw new Error('bad response');
+    scheduleInfo = await res.json();
+  }catch(e){
+    $('#slotGrid').innerHTML = '<p class="slot-hint">Couldn\'t reach the booking server. Make sure it\'s running (see server/README.md).</p>';
+  }
+}
+
+function renderDayStrip(){
+  const strip = $('#dayStrip');
+  strip.innerHTML = '';
+  const days = scheduleInfo.daysAhead || 21;
+  for (let i = 0; i < days; i++){
+    const date = addDays(new Date(), i);
+    const key = toDateKey(date);
+    const open = !!(scheduleInfo.schedule && scheduleInfo.schedule[date.getDay()]);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'day-btn' + (open ? '' : ' closed') + (bookingState.date === key ? ' selected' : '');
+    btn.disabled = !open;
+    btn.innerHTML = `<span class="dow">${date.toLocaleDateString(undefined,{weekday:'short'})}</span><span class="dom">${date.getDate()}</span>`;
+    if (open){
+      btn.addEventListener('click', () => {
+        bookingState.date = key;
+        bookingState.time = null;
+        renderDayStrip();
+        renderSlotGrid();
+      });
+    }
+    strip.appendChild(btn);
+  }
+}
+
+async function renderSlotGrid(){
+  const grid = $('#slotGrid');
+  if (!bookingState.date){
+    grid.innerHTML = '<p class="slot-hint">Choose a date above to see open times.</p>';
+    return;
+  }
+  grid.innerHTML = '<p class="slot-hint">Loading times…</p>';
+  let slots = [];
+  try{
+    const res = await fetch(api(`/api/availability?date=${bookingState.date}`));
+    if (!res.ok) throw new Error('bad response');
+    const data = await res.json();
+    slots = data.slots || [];
+  }catch(e){
+    grid.innerHTML = '<p class="slot-hint">Couldn\'t load availability. Check the booking server is running.</p>';
+    return;
+  }
+  if (!slots.length){
+    grid.innerHTML = '<p class="slot-hint">No times left on this day &mdash; try another date.</p>';
+    return;
+  }
+  grid.innerHTML = '';
+  slots.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn' + (!s.available ? ' taken' : '') + (bookingState.time === s.time ? ' selected' : '');
+    btn.textContent = fmtTime12(s.time);
+    btn.disabled = !s.available;
+    if (s.available){
+      btn.addEventListener('click', () => {
+        bookingState.time = s.time;
+        $('#slotFieldWrap').classList.remove('has-error');
+        renderSlotGrid();
+      });
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function showConfirmedView(result){
+  $('#ticketBookingView').style.display = 'none';
+  $('#ticketConfirmedView').style.display = 'block';
+  $('#confirmedStamp').textContent = `Ticket #${result.ticketNo}`;
+  $('#confirmSummary').innerHTML =
+    `<strong>${result.service}</strong><br>${result.dateLong} &middot; ${result.timeLabel}<br>${result.name} &middot; ${result.phone}`;
+
+  const status = $('#confirmStatus');
+  const bothSent = result.notifications && result.notifications.owner === 'sent' && result.notifications.client === 'sent';
+  const fallback = $('#confirmFallbackActions');
+  if (bothSent){
+    status.textContent = "We've texted you and the studio on WhatsApp to confirm.";
+    status.className = 'confirm-status ok';
+    fallback.style.display = 'none';
+  } else {
+    status.textContent = "Your slot is booked, but one of the WhatsApp confirmations didn't go through automatically. Use the links below as a backup.";
+    status.className = 'confirm-status fail';
+    const ownerUrl = `https://wa.me/${(CONFIG.whatsappNumber || '').replace(/[^0-9]/g,'')}?text=${encodeURIComponent('Hi! Confirming my booking, ticket #' + result.ticketNo)}`;
+    const selfUrl = `https://wa.me/${(result.phoneDigits || '')}?text=${encodeURIComponent('My appointment at ' + CONFIG.businessName + ' is confirmed for ' + result.dateLong + ' at ' + result.timeLabel + '. Ticket #' + result.ticketNo)}`;
+    $('#notifyOwnerBtn').href = ownerUrl;
+    $('#notifySelfBtn').href = selfUrl;
+    fallback.style.display = 'flex';
+  }
+}
+
+function resetBookingForm(){
+  bookingState = { date: null, time: null };
+  $('#bookingForm').reset();
+  $all('#bookingForm .field').forEach(f => f.classList.remove('has-error'));
+  $('#formError').textContent = '';
+  $('#ticketConfirmedView').style.display = 'none';
+  $('#ticketBookingView').style.display = 'block';
+  renderDayStrip();
+  renderSlotGrid();
+}
+
+function setSubmitLoading(loading){
+  $('#bookingSubmitBtn').disabled = loading;
+  $('#bookingSubmitLabel').textContent = loading ? 'Sending…' : 'Confirm booking';
+}
+
+async function wireBookingForm(){
+  await loadSchedule();
+  renderDayStrip();
+  renderSlotGrid();
+
+  const form = $('#bookingForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#formError').textContent = '';
+    let valid = true;
+
+    const nameField = $('#bf-name').closest('.field');
+    const name = $('#bf-name').value.trim();
+    if (!name){ nameField.classList.add('has-error'); valid = false; } else nameField.classList.remove('has-error');
+
+    const phoneField = $('#bf-phone').closest('.field');
+    const phoneRaw = $('#bf-phone').value.trim();
+    const phoneDigits = phoneRaw.replace(/[^0-9]/g, '');
+    if (!phoneDigits){ phoneField.classList.add('has-error'); valid = false; } else phoneField.classList.remove('has-error');
+
+    const slotField = $('#slotFieldWrap');
+    if (!bookingState.date || !bookingState.time){ slotField.classList.add('has-error'); valid = false; } else slotField.classList.remove('has-error');
+
+    if (!valid) return;
+
+    const service = $('#bf-service').value;
+    const notes = $('#bf-notes').value.trim();
+
+    setSubmitLoading(true);
+    try{
+      const res = await fetch(api('/api/bookings'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: bookingState.date, time: bookingState.time, service, name, phone: phoneRaw, notes })
+      });
+      const data = await res.json();
+
+      if (res.status === 409){
+        // someone else took the slot between selection and submit
+        $('#formError').textContent = data.error || 'That slot was just booked. Pick another time.';
+        bookingState.time = null;
+        renderSlotGrid();
+        return;
+      }
+      if (!res.ok){
+        $('#formError').textContent = data.error || 'Something went wrong. Please try again.';
+        return;
+      }
+
+      showConfirmedView({ ...data, service, name, phone: phoneRaw, phoneDigits });
+    }catch(err){
+      $('#formError').textContent = "Couldn't reach the booking server. Check it's running and try again.";
+    }finally{
+      setSubmitLoading(false);
+    }
+  });
+
+  $all('#bookingForm input, #bookingForm select, #bookingForm textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      const f = el.closest('.field');
+      if (f) f.classList.remove('has-error');
+    });
+  });
+
+  $('#bookAnotherBtn').addEventListener('click', resetBookingForm);
+}
+
+document.title = CONFIG.businessName;
+bindText();
+bindHtml();
+renderHero();
+renderServices();
+renderGallery();
+renderContact();
+wireNav();
+wireBookingForm();
+</script>
+</body>
+</html>
